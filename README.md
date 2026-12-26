@@ -8,7 +8,7 @@ Static website (HTML, CSS, vanilla JS). No build step. Nothing is deployed from 
 |---|---|---|
 | (no menu item) | `index.html` | Entry page. There is no "Home" menu item any more. Opens `shop.html` straight away (keeps `?query` and `#hash`). The old homepage is saved as `reference/home-old.html` |
 | About NISRAA | `about.html` | Hero, Best of Beauty 2026 award, Why NISRAA (`#why`), The Science (`#science`), Our Story (`#story`), Ingredients & Safety (`#safety`), FAQ (`#faq`), perks |
-| Shop | `shop.html` | 30 products (29 sets + Sandalwood Scalp Massager SM1, BCL #43909), Add to Cart / Checkout, cart drawer, embedded BCL Bayar Cash checkout, customer reviews |
+| Shop | `shop.html` | 31 cards. A **WEBSITE EXCLUSIVE** section (`#exclusive`, B1-B7) is at the very top, right under the header. Below it: the normal sets (T1, T2, S1-S5, M, L, A and so on, SM1 = Sandalwood Scalp Massager, BCL #43909). Add to Cart / Checkout, cart drawer, embedded BCL Bayar Cash checkout, customer reviews |
 | Testimonials | `reviews.html` | Customer proof |
 | Jom Jadi Affiliate | `affiliate.html` | Partner programme |
 | Beli NISRAA | `belinisraa.html` | Landing page with the exclusive-gift popup (nav label "Beli NISRAA" on desktop and mobile menus of all 4 main pages, including Affiliate). Has its own inline site header (`.nb-header`, same links as other pages, hamburger on phones) because this page does not load `css/style.css` / `js/main.js`. If the menu links change on the other pages, update this header too. |
@@ -30,8 +30,19 @@ Old pages (Why NISRAA, FAQ, Rewards, Cart, Hair Solutions) were merged into Abou
 
 ## Shop checkout
 
+- **Top of `shop.html` (order from the header down):** 1) FREE SHIPPING banner (`.ship-top`, RM100 West Malaysia / RM150 Sabah & Sarawak; bright yellow/amber box with dark brown bold text and a red truck icon, styled in `.free-ship-banner` in shop.html), 2) WEBSITE EXCLUSIVE section (`#exclusive`), 3) normal sets grid (`#sets`). The orange "Only 9 promo slots left" FOMO bar and the black "UNBEATABLE PROMO PRICES" banner were removed on request (their unused CSS may still be in the file).
+- **WEBSITE EXCLUSIVE section (`#exclusive` in `shop.html`)**: B1-B7 live ONLY here (the old B1-B6 cards in the lower grid were removed, so nothing is duplicated). Posters: `images/shop/set-b1.png` .. `set-b7.png` (new posters from the hub; they carry the normal price, promo price and "you save" text). Each card also holds the same numbers as hidden text (`.set-orig`, `.set-promo strong`, `.set-save`), and the cart reads them from there.
+  - B1 Shampoo 500ml: normal RM159, promo RM79, save RM80
+  - B2 Conditioner 500ml: RM159 / RM79 / save RM80
+  - B3 Tonic 300ml: RM179 / RM89 / save RM90
+  - B4 Shampoo 500ml + Conditioner 500ml: RM299.90 / RM149 / save RM150.90
+  - B5 Tonic 300ml + Shampoo 500ml: RM399 / RM155 / save RM244 (the poster now says Tonic 300ml; the old card said 150ml)
+  - B6 Tonic 300ml + Shampoo 500ml + Conditioner 500ml: RM439 / RM219 / save RM220
+  - B7 Intensive Booster Tonic 100ml: RM319 / RM169 / save RM150 (NEW). B7 is a normal Add to Cart / Checkout card. BCL item ID = 57976 (name in BCL: "B7- (Booster Tonic 100ml)", RM319 / RM169), set in `IDS` in the cart script. NOTE: in BCL this item currently has stock = 1, so only 1 unit can be bought until the stock is raised in the BCL dashboard.
+  - To change a price: edit the card (hidden text) AND replace the poster image; the BCL item price must also be changed in the BCL dashboard.
+  - The old poster files `images/shop/set-18..23.png` are no longer used by the site.
 - Cart is stored in `localStorage` key `nisraa_shop_cart_v1` (max 10 per set).
-- The cart drawer shows a price per item (and "qty × price" when qty is more than 1) plus a big "Total (N sets)" row above "Proceed to Checkout". Prices are read from each set card's Promo Price (`.set-promo strong`), so edit the price on the card only. The total excludes delivery; the final amount is confirmed in the BCL form.
+- The cart drawer shows a price per item (and "qty × price" when qty is more than 1) plus a big "Total (N sets)" row and a red "You save RM... vs normal price" line (sum of normal price minus promo price, read from `.set-orig`) above "Proceed to Checkout". Prices are read from each set card's Promo Price (`.set-promo strong`), so edit the price on the card only. The total excludes delivery; the final amount is confirmed in the BCL form.
 - Checkout opens the embedded BCL form (`nisraapharmaceutics.bcl.my`) with prefill `qty_<itemID>=N`.
 - Do not edit the BCL block in `shop.html` (`#bclOverlay`, `#bclModal`, `#bcl-payment-form`, the bcl.my script, `openBCL()` / `closeBCL()`).
 - A checkout notice (`#bclNotice`, in `shop.html` right after the BCL block) pops up every time the BCL checkout opens. Heading: "Enjoy Free Shipping and Free Tonic 50ml for purchase above RM100 (WM) and RM150 (EM)." Then it tells customers to scroll to the bottom of the form and fill in name, phone and delivery address. It only watches `#bclOverlay` (MutationObserver), so the BCL code itself is untouched. Edit the wording inside `#bclNotice`.
